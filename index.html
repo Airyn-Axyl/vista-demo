@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vista Windows & Doors — Austin's Boutique Window Specialists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1e2d;
+      --navy-light: #162535;
+      --gold: #b8935a;
+      --gold-light: #d4aa75;
+      --cream: #f7f3ee;
+      --white: #ffffff;
+      --gray-100: #f4f4f2;
+      --gray-300: #d0cec9;
+      --gray-500: #8a8680;
+      --gray-700: #4a4845;
+      --text: #1a1714;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      background: rgba(15, 30, 45, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(184, 147, 90, 0.2);
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-logo .wordmark {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .nav-logo .sub {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.15em !important;
+      color: var(--navy) !important;
+      background: var(--gold);
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      transition: background var(--transition) !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        #0a1520 0%,
+        #0f2035 30%,
+        #152840 60%,
+        #0a1520 100%
+      );
+    }
+
+    /* Decorative glass grid pattern */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(184,147,90,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,147,90,0.07) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.6;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -10%;
+      width: 70%;
+      height: 120%;
+      background: linear-gradient(135deg, transparent 40%, rgba(184,147,90,0.05) 100%);
+      border-left: 1px solid rgba(184,147,90,0.15);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 5% 10vh;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background var(--transition);
+    }
+
+    .btn-primary:hover { background: var(--gold-light); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(184,147,90,0.6), transparent);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--cream);
+      border-top: 1px solid var(--gray-300);
+      border-bottom: 1px solid var(--gray-300);
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      border-right: 1px solid var(--gray-300);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-num span {
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 5%;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--gray-700);
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    /* ── CONCIERGE SECTION ── */
+    .concierge {
+      background: var(--white);
+    }
+
+    .concierge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .concierge-visual {
+      position: relative;
+    }
+
+    .concierge-box {
+      background: var(--navy);
+      border-radius: 4px;
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concierge-box::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(184,147,90,0.15) 0%, transparent 70%);
+    }
+
+    .concierge-box-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .concierge-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .concierge-attr {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .accent-bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      border-radius: 4px 0 0 4px;
+    }
+
+    .concierge-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .step-body h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .step-body p {
+      font-size: 0.88rem;
+      color: var(--gray-700);
+      line-height: 1.7;
+    }
+
+    /* ── BRANDS ── */
+    .brands-section {
+      background: var(--navy);
+      padding: 5rem 5%;
+      text-align: center;
+    }
+
+    .brands-section .section-title { color: var(--white); }
+    .brands-section .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; text-align: center; }
+    .brands-section .section-eyebrow { justify-content: center; }
+
+    .brands-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .brand-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(184,147,90,0.25);
+      border-radius: 2px;
+      padding: 1rem 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: all var(--transition);
+      cursor: default;
+    }
+
+    .brand-pill:hover {
+      background: rgba(184,147,90,0.1);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* ── TEAM ── */
+    .team-section {
+      background: var(--cream);
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid var(--gray-300);
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .team-card-photo {
+      height: 220px;
+      background: var(--navy-light);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-card-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f1e2d 0%, #1e3a55 100%);
+    }
+
+    .team-initials {
+      position: relative;
+      z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    /* Special cards for leadership */
+    .team-card.leadership .team-card-photo {
+      background: linear-gradient(135deg, #0a1520 0%, #152840 100%);
+    }
+
+    .team-card.leadership .team-card-photo::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .team-card.leadership .team-initials {
+      color: rgba(184,147,90,0.7);
+    }
+
+    .team-card-body {
+      padding: 1.25rem 1rem;
+      border-top: 1px solid var(--gray-100);
+    }
+
+    .team-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .team-card-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--white);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 2rem;
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--navy);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .testimonial-author span {
+      font-size: 0.72rem;
+      color: var(--gray-500);
+    }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background: var(--navy);
+      padding: 5rem 5%;
+      text-align: center;
+    }
+
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .cta-strip h2 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .cta-strip p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f16;
+      padding: 4rem 5% 2rem;
+      border-top: 1px solid rgba(184,147,90,0.15);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .wordmark {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-brand .sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h5 {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-phone {
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .concierge-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <span class="wordmark">Vista</span>
+      <span class="sub">Windows &amp; Doors</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#contact" class="nav-cta">Schedule Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Austin's Boutique Window Specialists</div>
+      <h1>Where <em>Light</em> Meets<br>Craftsmanship</h1>
+      <p class="hero-sub">
+        From concept to installation, we guide every detail of your window and door experience.
+        Fifty years of combined expertise. Concierge service. Results that last.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+        <a href="#team" class="btn-ghost">Meet Our Team</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Explore</div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Years Combined Expertise</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Premium Brand Partners</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Dedicated Team Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1<span>st</span></div>
+        <div class="stat-label">Call Through Final Install</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCIERGE / ABOUT -->
+  <section class="concierge" id="about">
+    <div class="section-inner">
+      <div class="concierge-grid">
+        <div class="concierge-visual">
+          <div class="concierge-box">
+            <div class="accent-bar"></div>
+            <div class="concierge-box-label">Client Experience</div>
+            <p class="concierge-quote">
+              "From the first consultation to the final installation, Vista handled every detail with precision and care. This is what white-glove service actually feels like."
+            </p>
+            <p class="concierge-attr">— Homeowner, Westlake Hills, Austin TX</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow">Our Approach</div>
+          <h2 class="section-title" id="services">
+            Concierge Service,<br>From First Call to Final Pane
+          </h2>
+          <p class="section-sub" style="margin-bottom: 2.5rem;">
+            We don't just sell windows. We guide you through every decision, manage every detail, and stand behind every installation.
+          </p>
+          <div class="concierge-steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h4>Consultation &amp; Design</h4>
+                <p>We assess your home, your goals, and your aesthetic. No pressure — just clarity on what's possible and what's right for you.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h4>Product Selection</h4>
+                <p>We match you with the right brand and product from our portfolio of premium manufacturers — engineered for your climate, your style, your budget.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h4>White-Glove Installation</h4>
+                <p>Our in-house installation team handles everything. We treat your home like our own. Done right, on time, no surprises.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="brands-section" id="brands">
+    <div class="section-inner">
+      <div class="section-eyebrow">Our Partners</div>
+      <h2 class="section-title">World-Class Brands,<br>Expertly Matched</h2>
+      <p class="section-sub">
+        We partner with the industry's finest manufacturers — each selected for quality, performance, and design excellence.
+      </p>
+      <div class="brands-grid">
+        <div class="brand-pill">Andersen</div>
+        <div class="brand-pill">Western Window Systems</div>
+        <div class="brand-pill">LaCantina</div>
+        <div class="brand-pill">Jeld-Wen</div>
+        <div class="brand-pill">Kolbe</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section" id="team">
+    <div class="section-inner">
+      <div class="team-header">
+        <div>
+          <div class="section-eyebrow">The People Behind The Work</div>
+          <h2 class="section-title">Meet the Vista Team</h2>
+          <p class="section-sub">Fifty years of combined expertise under one roof. Every specialist, every installer — dedicated to your project.</p>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <!-- Leadership -->
+        <div class="team-card leadership">
+          <div class="team-card-photo">
+            <span class="team-initials">JM</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Jim Marasco</div>
+            <div class="team-card-title">President</div>
+          </div>
+        </div>
+
+        <div class="team-card leadership">
+          <div class="team-card-photo">
+            <span class="team-initials">SM</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Steven Mazur</div>
+            <div class="team-card-title">Vice President</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">CF</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Ceasar Fuentes</div>
+            <div class="team-card-title">Dir. of Architectural Sales</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">DM</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Doug Martin</div>
+            <div class="team-card-title">Outside Account Executive</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">DC</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Dorothy Calchera</div>
+            <div class="team-card-title">Lead Estimator</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">CC</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Cory Cummings</div>
+            <div class="team-card-title">Warehouse Manager</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">DL</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Dustin Lindeman</div>
+            <div class="team-card-title">Asst. Warehouse Manager</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">JG</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Jesse Gonzalez</div>
+            <div class="team-card-title">Service Manager</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">CS</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Cody Smith</div>
+            <div class="team-card-title">Lead Installer</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">TB</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Tristen Bayless</div>
+            <div class="team-card-title">Lead Installer</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">RB</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Ronnie Bailey</div>
+            <div class="team-card-title">Lead Installer</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">JP</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Jeremy Paiz</div>
+            <div class="team-card-title">Installer</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">LG</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Lexi Guerro</div>
+            <div class="team-card-title">Installer</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">CL</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Chad Lindeman</div>
+            <div class="team-card-title">Delivery</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card-photo">
+            <span class="team-initials">K</span>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Kash</div>
+            <div class="team-card-title">Delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div class="section-eyebrow">What Clients Say</div>
+      <h2 class="section-title">The Vista Experience</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+          <p class="testimonial-text">
+            "Vista made selecting and installing our new windows genuinely enjoyable. They know their products cold, never pushed us toward anything, and the installation was flawless. We'll never use anyone else."
+          </p>
+          <div class="testimonial-author">
+            <strong>The Harrington Family</strong>
+            <span>Rollingwood, TX</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+          <p class="testimonial-text">
+            "After getting three quotes from big-box stores, a friend referred us to Vista. Night and day. They understand the product, they're honest about trade-offs, and they actually show up when they say they will."
+          </p>
+          <div class="testimonial-author">
+            <strong>Marcus &amp; Dana T.</strong>
+            <span>Westlake Hills, TX</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+          <p class="testimonial-text">
+            "We replaced every window and both exterior doors in our home. Vista handled everything — design, ordering, scheduling, install. Zero headaches. That's rare in this industry."
+          </p>
+          <div class="testimonial-author">
+            <strong>Jennifer K.</strong>
+            <span>Barton Hills, Austin TX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip" id="contact">
+    <div class="section-inner" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;">Ready to Begin?</div>
+      <h2>Let's Talk About Your <em>Project</em></h2>
+      <p>
+        No pressure. No pushy sales. Just an honest conversation about what's right for your home and your goals.
+      </p>
+      <div class="cta-actions">
+        <a href="tel:5129279011" class="btn-primary">Call (512) 927-9011</a>
+        <a href="mailto:info@vistawd.com" class="btn-ghost">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="wordmark">Vista</div>
+          <div class="sub">Windows &amp; Doors</div>
+          <p>Austin's boutique window and door specialists. White-glove concierge service from first consultation to final installation.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#about">About Vista</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Window Replacement</a></li>
+            <li><a href="#">Door Installation</a></li>
+            <li><a href="#">Design Consultation</a></li>
+            <li><a href="#">Project Management</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:5129279011">(512) 927-9011</a></li>
+            <li><a href="mailto:info@vistawd.com">info@vistawd.com</a></li>
+            <li><a href="#">Austin, Texas</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vista Windows &amp; Doors. All rights reserved.</p>
+        <p style="color: rgba(255,255,255,0.2); font-size: 0.7rem;">This is a design demo — not the live site.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
